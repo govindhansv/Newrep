@@ -1,0 +1,1 @@
+// API to generate structured PRD using OpenAI
