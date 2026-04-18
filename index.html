@@ -1,1 +1,32 @@
-<html><body><h1>PRD Generator</h1><form id='prdForm'>...</form></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRD Generator</title>
+</head>
+<body>
+    <h1>PRD Generator</h1>
+    <form id='prdForm'>
+        <label for='title'>Project Title:</label>
+        <input type='text' id='title' name='title' required />
+        <label for='description'>Description:</label>
+        <textarea id='description' name='description' required></textarea>
+        <button type='submit'>Generate PRD</button>
+    </form>
+    <script>
+        document.getElementById('prdForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('title').value;
+            const description = document.getElementById('description').value;
+            const response = await fetch('/api/generate-prd', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title, description })
+            });
+            const data = await response.json();
+            console.log(data);
+        });
+    </script>
+</body>
+</html>
